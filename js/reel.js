@@ -192,6 +192,8 @@ const PHOTOS = [
       });
       strip.style.transform = "translate3d(0,0,0)";
       fade(stage, 1, 200);
+      // once the strip covers it, hide the plain headshot so it cannot ghost through the crossfade
+      setTimeout(function () { img.style.visibility = "hidden"; }, 220);
       if (landed) {
         fade(win, 0, 250);
       }
@@ -210,6 +212,7 @@ const PHOTOS = [
       }
       if (still.matches) {
         cur = photos[(photos.indexOf(cur) + 1) % photos.length];
+        landed = true;
         show(cur, true);
         return;
       }
@@ -240,7 +243,8 @@ const PHOTOS = [
     measure();
     if (!still.matches) {
       setTimeout(function () {
-        if (!still.matches && !document.hidden) {
+        // skip the automatic first spin if a click already started one
+        if (!run && !landed && !still.matches && !document.hidden) {
           go(cur, 4500, 0);
         }
       }, 500);
