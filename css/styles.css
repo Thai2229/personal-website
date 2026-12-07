@@ -71,7 +71,7 @@ h2.title{font-size:clamp(2rem,5vw,3.5rem)}
 .profile .who{position:relative;z-index:1;padding:1.5rem .5rem 0}
 .profile h1{font:800 clamp(2.2rem,5vw,2.9rem)/1 var(--font-head);letter-spacing:-.04em}
 .profile p{color:var(--card-muted);margin:.6rem 0 1.25rem;max-width:20ch;font-size:1.05rem;line-height:1.4}
-.socials{display:flex;gap:.6rem;list-style:none;padding:0}
+.socials{display:flex;gap:.6rem;list-style:none;padding:0;margin:1rem 0 0}
 .socials a{width:2.7rem;height:2.7rem;border-radius:50%;border:2px solid var(--card-accent);color:var(--card-accent);background:var(--card);display:grid;place-items:center;transition:background .2s,color .2s,transform .2s}
 .socials a:hover{background:var(--card-accent);color:#fff;transform:translateY(-3px)}
 .socials svg{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
