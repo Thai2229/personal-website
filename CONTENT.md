@@ -1,7 +1,7 @@
 # Content
 
 ## Photo
-`assets/photo.webp`: professional headshot (dark suit, navy tie, grey-blue background), metadata stripped.
+The Home card shows an original animated cat-surfing GIF, `assets/cat-surfing.gif`, with a static still, `assets/cat-surfing-still.webp`, for reduced motion. `assets/photo.webp` is the unused headshot (dark suit, navy tie, grey-blue background), metadata stripped.
 
 ## Social links
 - Instagram: https://www.instagram.com/thaiv.2229/
