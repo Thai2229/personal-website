@@ -13,7 +13,11 @@
 Name: Thai Van Le
 Tagline: A software engineer with a passion for AI.
 
-Static card: portrait, name, short tagline, social icons. See the Sawad entry in `REFERENCES.md`.
+Card: photo reel, name, social icons. See the Sawad entry in `REFERENCES.md`.
+
+The photo is a vertical reel (`js/reel.js`). On load it spins once and always lands on the headshot, then the winner fills the photo window. "Spin again" lands on a random photo (never the same twice in a row). With reduced motion there is no spin: the headshot shows and the button swaps to the next photo. Without JavaScript the plain headshot in `home.html` shows.
+
+To add a photo: put the file in `assets/reel/`, then add one line to the `PHOTOS` array at the top of `js/reel.js` (`src`, `alt`, `rarity`, `position`; optional `card` crop for the reel). Rarity sets the edge colour: blue, purple, pink, red or gold. The photo with `first: true` is the one the first spin lands on (the headshot). Until more photos are added the reel reuses the headshot plus two Offline photos (the surfing one is small and looks soft).
 
 ## Design direction
 - Background: all black.
