@@ -245,9 +245,11 @@ function flip() {
   }
   let frame = 0;
   let timer = 0;
+  const held = [];
   function cleanup() {
     cancelAnimationFrame(frame);
     clearTimeout(timer);
+    held.forEach((a) => a.cancel());
     overlays.forEach((el) => el.remove());
     busy = false;
     later();
@@ -264,10 +266,12 @@ function flip() {
     if (strikes >= 2) {
       slow = true;
     }
-    const timing = { duration: p.duration, easing: "linear" };
+    // hold the last frame (an empty ring) until cleanup, or the full-screen foam sheet flashes when the clip ends
+    const timing = { duration: p.duration, easing: "linear", fill: "forwards" };
     const wave = root.animate({ clipPath: data.root }, { ...timing, pseudoElement: "::view-transition-new(root)" });
+    held.push(wave);
     LAYERS.slice(0, p.layers).forEach(([name], i) => {
-      root.animate({ clipPath: data.layers[i] }, { ...timing, pseudoElement: `::view-transition-new(${name})` });
+      held.push(root.animate({ clipPath: data.layers[i] }, { ...timing, pseudoElement: `::view-transition-new(${name})` }));
     });
     // stall guard starts with the animation, not at the click
     timer = setTimeout(cleanup, p.duration + 1500);
